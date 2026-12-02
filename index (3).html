@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бонус</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 16px; padding: 20px 14px 36px;
+    font-family: Arial, sans-serif; color: #fff;
+    background: radial-gradient(ellipse at 50% 0%, #3a2c00 0%, #000 55%) #000;
+  }
+  .wrap { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 16px; }
+
+  h1 {
+    margin: 0; text-align: center; color: #FFD700;
+    font-size: clamp(30px, 9vw, 44px); font-weight: 900; line-height: 1.05;
+    -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
+    text-shadow: 0 0 20px rgba(255, 215, 0, .7);
+  }
+  .thanks { margin: -6px 0 0; text-align: center; font-size: 15px; }
+
+  .offer {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #FFE55C, #FFD700 50%, #E0A800);
+    color: #000; text-align: center; font-weight: 900;
+    font-size: clamp(24px, 7.5vw, 34px); line-height: 1.15;
+    padding: 26px 14px; border-radius: 18px;
+    box-shadow: 0 0 34px rgba(255, 215, 0, .65), inset 0 0 0 3px rgba(255,255,255,.35);
+  }
+  .offer b { font-size: 1.5em; display: block; }
+  .offer::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent);
+    transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite;
+  }
+  @keyframes shine { 0% { left: -60%; } 60%, 100% { left: 140%; } }
+
+  .sub { margin: 0; text-align: center; font-size: 18px; font-weight: bold; line-height: 1.35; }
+  .sub span, .gold { color: #FFD700; font-weight: bold; }
+
+  .step {
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(180deg, #121212, #000);
+    border: 2px solid #FFD700; border-radius: 16px; padding: 14px;
+    box-shadow: 0 0 16px rgba(255, 215, 0, .35);
+    font-size: 16px; line-height: 1.5;
+  }
+  .check {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: #FFD700; color: #000; font-size: 24px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 12px rgba(255, 215, 0, .8);
+  }
+  .step b.n { display: block; color: #FFD700; font-size: 18px; margin-bottom: 2px; }
+  .note { display: block; margin-top: 6px; font-size: 13px; color: #bbb; }
+
+  .phone {
+    display: inline-block; margin: 4px 0; padding: 6px 12px;
+    background: #FFD700; color: #000; font-weight: 900; font-size: 20px;
+    border-radius: 10px; text-decoration: none; letter-spacing: .5px;
+    box-shadow: 0 0 14px rgba(255, 215, 0, .6);
+  }
+
+  /* иконки: все квадратные со скруглёнными углами */
+  .ic { width: 28px; height: 28px; vertical-align: middle; border-radius: 8px; }
+  .banks { display: flex; gap: 16px; margin: 10px 0; flex-wrap: wrap; }
+  .bank { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #ccc; }
+  .bank .ic { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 0 12px rgba(255,255,255,.15); }
+
+  .sum { display: flex; gap: 10px; }
+  .sum div {
+    flex: 1; text-align: center; padding: 14px 6px; border-radius: 14px;
+    background: #0d0d0d; border: 1.5px solid #FFD700;
+    box-shadow: 0 0 18px rgba(255, 215, 0, .4);
+    font-size: 12px; color: #ddd; line-height: 1.3;
+  }
+  .sum b { display: block; font-size: 21px; color: #FFD700; margin: 4px 0; }
+  .sum i { font-style: normal; font-size: 22px; }
+  .finish {
+    text-align: center; font-size: 20px; font-weight: 900; color: #FFD700;
+    text-shadow: 0 0 16px rgba(255, 215, 0, .7);
+  }
+  .float { display: inline-block; animation: fl 2s ease-in-out infinite; }
+  @keyframes fl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; max-width: 360px; padding: 18px;
+    background: #FFD700; color: #000;
+    font: 800 20px Arial, sans-serif; text-align: center; text-decoration: none;
+    border-radius: 14px; box-shadow: 0 0 24px rgba(255, 215, 0, .5);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .btn + .btn { animation-delay: .6s; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+</style>
+</head>
+<body>
+
+<!-- библиотека иконок -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37BBFE"/><stop offset="1" stop-color="#007DBB"/></linearGradient>
+    <linearGradient id="gMax" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2AC8FF"/><stop offset=".5" stop-color="#4A5CF0"/><stop offset="1" stop-color="#9B2FE0"/></linearGradient>
+    <linearGradient id="gMaxIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#8A2BE2"/></linearGradient>
+    <linearGradient id="gWb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E40BC0"/><stop offset="1" stop-color="#7B2FF7"/></linearGradient>
+    <linearGradient id="gVtb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A2BE0"/><stop offset=".55" stop-color="#1238D8"/><stop offset="1" stop-color="#2AA8FF"/></linearGradient>
+
+    <symbol id="i-tg" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="url(#gTg)"/>
+      <path d="M80 24 20 47l16 7 36-22-27 27v15l9-10 14 10z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-max" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" fill="url(#gMax)"/>
+      <path d="M50 20a30 30 0 1 1-14 56l-12 6 5-13A30 30 0 0 1 50 20z" fill="#fff"/>
+      <circle cx="54" cy="48" r="15" fill="url(#gMaxIn)"/>
+    </symbol>
+    <symbol id="i-wb" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="url(#gWb)"/>
+      <text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40" fill="#fff">WB</text>
+    </symbol>
+    <symbol id="i-alfa" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" fill="#EF3124"/>
+      <path d="M31 66 50 22l19 44M39 52h22" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="miter"/>
+      <rect x="30" y="76" width="40" height="7" fill="#fff"/>
+    </symbol>
+    <symbol id="i-vtb" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" fill="url(#gVtb)"/>
+      <g fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+        <polygon points="36,32 81,32 76,40 31,40"/>
+        <polygon points="31,46 75,46 70,54 26,54"/>
+        <polygon points="25,61 69,61 64,69 20,69"/>
+      </g>
+    </symbol>
+    <symbol id="i-otp" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" fill="#C4FF00"/>
+      <path d="M59 31.500A26 26 0 1 0 72 56" fill="none" stroke="#000" stroke-width="15"/>
+      <circle cx="46" cy="54" r="9" fill="#000"/>
+      <circle cx="69" cy="30" r="7.500" fill="#000"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <div class="wrap">
+    <h1>ТВОЙ СЕКРЕТНЫЙ БОНУС УЖЕ ВНУТРИ!</h1>
+    <p class="thanks">Спасибо за покупку сюрприз-бокса!</p>
+
+    <div class="offer">ХОЧЕШЬ ПОЛУЧИТЬ<b>ДО 5000 ₽</b>НА КАРТУ?</div>
+
+    <p class="sub">Оформи карту партнёра и получи <span>надбавку +600 ₽</span> к выплате за честный отзыв!</p>
+
+    <div class="step">
+      <div class="check">✓</div>
+      <div>
+        <b class="n">ШАГ 1</b>
+        Напиши нам в <svg class="ic"><use href="#i-tg"/></svg> Telegram: <span class="gold">@RKOhustle</span><br>
+        или в <svg class="ic"><use href="#i-max"/></svg> Max по номеру:<br>
+        <a class="phone" href="tel:+79883409459">+7 988 340 9459</a><br>
+        Отправь кодовое слово: <span class="gold">«ОТЗЫВ»</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="check">✓</div>
+      <div>
+        <b class="n">ШАГ 2</b>
+        Оставь честный отзыв на <svg class="ic"><use href="#i-wb"/></svg> Wildberries.
+        <span class="note">Надбавка <b class="gold">+600 ₽</b> к выплате доступна только при выполнении шага 3.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="check">✓</div>
+      <div>
+        <b class="n">ШАГ 3</b>
+        Обязательное условие: оформи бесплатную дебетовую карту банка-партнёра строго по нашей ссылке:
+        <div class="banks">
+          <div class="bank"><svg class="ic"><use href="#i-alfa"/></svg>Альфа-Банк</div>
+          <div class="bank"><svg class="ic"><use href="#i-vtb"/></svg>ВТБ</div>
+          <div class="bank"><svg class="ic"><use href="#i-otp"/></svg>ОТП Банк</div>
+        </div>
+        За это получи доплату <span class="gold">400 ₽</span> на карту и право на надбавку <span class="gold">+600 ₽</span> к выплате!
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="check">✓</div>
+      <div><b class="n">ШАГ 4</b>Получи свой бонус <span class="gold">до 5000 ₽</span> и наслаждайся покупкой! 🎁</div>
+    </div>
+
+    <div class="sum">
+      <div><i>💳</i><b>+400 ₽</b>доплата за карту</div>
+      <div><i>⭐</i><b>+600 ₽</b>надбавка к выплате</div>
+      <div><i>💰</i><b>до 5000 ₽</b>твой бонус</div>
+    </div>
+
+    <div class="finish"><span class="float">🎁</span> Забирай свой бонус прямо сейчас! <span class="float">💸</span></div>
+  </div>
+
+  <a class="btn" href="https://t.me/RKOhustle">НАПИСАТЬ В TELEGRAM</a>
+  <a class="btn" href="https://max.ru/u/f9LHodD0cOLrGiiWCMg-sK3_Su0zt3LV8pPsca7gTIizLi6qSpaSUHzJYv0">НАПИСАТЬ В MAX</a>
+</body>
+</html>
